@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koreansumilim.github.io/some-signal-check/sitemap.xml
