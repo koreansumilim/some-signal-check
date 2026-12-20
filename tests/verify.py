@@ -92,6 +92,18 @@ def find_combo(page, type_id):
     return page.evaluate(js, type_id)
 
 
+def wait_img_loaded(page, selector, timeout_ms=4000):
+    """Scroll an image into view (so loading="lazy" starts) and wait until decoded."""
+    page.evaluate("(sel) => { const el = document.querySelector(sel); if (el) el.scrollIntoView({block: 'center'}); }", selector)
+    deadline = time.time() + timeout_ms / 1000
+    while time.time() < deadline:
+        ok = page.evaluate("(sel) => { const i = document.querySelector(sel); return !!(i && i.complete && i.naturalWidth > 0 && i.naturalHeight > 0); }", selector)
+        if ok:
+            return True
+        page.wait_for_timeout(100)
+    return False
+
+
 def run_flow(page, answers, click_next=True):
     """랜딩에서 시작해 10문항을 답하고 결과 화면까지."""
     page.click('.hero-cta-row [data-start-quiz]')
@@ -134,6 +146,20 @@ def main():
                   guide.get("ctaByType", {}).get("fishing_alert"))
             for fname in ["robots.txt", "sitemap.xml", ".nojekyll", "index.html", "styles.css", "app.js", "config.js", "previews/og.png"]:
                 check(f"file.exists.{fname}", (ROOT / fname).exists(), fname)
+            # 로맨틱 일러스트 자산 — 존재 + 250KB 이하 예산
+            for rel in [
+                "assets/hero-flutter.png", "assets/hero-flutter.webp",
+                "assets/guide-preview.png", "assets/guide-preview.webp",
+                "assets/result-accent.png", "assets/result-accent.webp",
+            ]:
+                p = ROOT / rel
+                check(f"asset.exists.{rel}", p.exists() and p.stat().st_size > 10000, p.stat().st_size if p.exists() else 0)
+                check(f"asset.size_under_250kb.{rel}", p.exists() and p.stat().st_size <= 250000, p.stat().st_size if p.exists() else 0)
+            check("landing.has_hero_picture",
+                  'assets/hero-flutter.webp' in (ROOT / "index.html").read_text(encoding="utf-8")
+                  and 'assets/hero-flutter.png' in (ROOT / "index.html").read_text(encoding="utf-8"))
+            check("result.has_guide_and_mood_pictures",
+                  all(x in (ROOT / "index.html").read_text(encoding="utf-8") for x in ["assets/guide-preview.webp", "assets/guide-preview.png", "assets/result-accent.webp", "assets/result-accent.png"]))
             robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
             check("robots.sitemap", "Sitemap: https://koreansumilim.github.io/some-signal-check/sitemap.xml" in robots)
             sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -163,6 +189,17 @@ def main():
             check("landing.type_cards_4", page.locator(".type-card").count() == 4)
             check("landing.faq_details", visible_faq == 7, visible_faq)
             check("landing.start_btn", page.locator("[data-start-quiz]").first.is_visible())
+            # 히어로 일러스트 로딩 / WebP 우선 / 표시 크기
+            hero_img = page.locator(".hero-shot img")
+            check("landing.hero_img_loaded",
+                  hero_img.evaluate("el => el.complete && el.naturalWidth > 0 && el.naturalHeight > 0"),
+                  hero_img.evaluate("el => [el.currentSrc, el.naturalWidth, el.naturalHeight]"))
+            check("landing.hero_img_webp_preferred",
+                  str(hero_img.evaluate("el => el.currentSrc")).endswith("assets/hero-flutter.webp"),
+                  hero_img.evaluate("el => el.currentSrc"))
+            hbox = hero_img.bounding_box()
+            check("landing.hero_img_visible", bool(hbox) and hbox["width"] >= 300 and hbox["height"] >= 160, hbox)
+            check("landing.hero_chat_bubbles", page.locator(".hero-chat .bub").count() == 2, page.locator(".hero-chat .bub").count())
 
             # 호감도/어장 지수 계산 분포(전체 3^10 조합) — 4유형 모두 도달 가능한지
             dist = page.evaluate("""() => {
@@ -246,6 +283,21 @@ def main():
             check("flow.guide_cta_text_straight", "직진 청신호형" in p2.locator("#guide-cta").inner_text(), p2.locator("#guide-cta").inner_text())
             check("flow.disclaimer", "참고용 심리 진단이며 개인 선택의 보조 자료입니다" in p2.locator(".disclaimer").inner_text())
             check("flow.guide_bullets_5", p2.locator("#guide-bullets li").count() == 5, p2.locator("#guide-bullets li").count())
+            # 결과 헤더 무드 일러스트 + 유료 가이드 카드 일러스트 로딩 (lazy)
+            mood_ok = wait_img_loaded(p2, ".result-mood img")
+            check("flow.result_mood_loaded", mood_ok and p2.locator(".result-mood img").evaluate("el => el.naturalWidth > 0"),
+                  p2.locator(".result-mood img").evaluate("el => [el.currentSrc, el.naturalWidth, el.naturalHeight]"))
+            check("flow.result_mood_visible", p2.locator(".result-mood img").is_visible())
+            guide_ok = wait_img_loaded(p2, "#guide-card .guide-media img")
+            check("flow.guide_media_loaded", guide_ok and p2.locator("#guide-card .guide-media img").evaluate("el => el.naturalWidth > 0"),
+                  p2.locator("#guide-card .guide-media img").evaluate("el => [el.currentSrc, el.naturalWidth, el.naturalHeight]"))
+            check("flow.guide_media_webp_preferred",
+                  str(p2.locator("#guide-card .guide-media img").evaluate("el => el.currentSrc")).endswith("assets/guide-preview.webp"),
+                  p2.locator("#guide-card .guide-media img").evaluate("el => el.currentSrc"))
+            gbox = p2.locator("#guide-card .guide-media img").bounding_box()
+            check("flow.guide_media_visible", bool(gbox) and gbox["width"] >= 160 and gbox["height"] >= 100, gbox)
+            p2.evaluate("window.scrollTo(0, 0)")
+            p2.wait_for_timeout(80)
             p2.screenshot(path=str(PREV / "result.png"), full_page=False)
             p2.screenshot(path=str(PREV / "result_full.png"), full_page=True)
 
@@ -323,6 +375,10 @@ def main():
             mp.goto(base, wait_until="networkidle")
             check("mobile.landing_no_hscroll", mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"),
                   mp.evaluate("[document.documentElement.scrollWidth, innerWidth]"))
+            check("mobile.hero_img_loaded", wait_img_loaded(mp, ".hero-shot img") and mp.locator(".hero-shot img").evaluate("el => el.naturalWidth > 0"))
+            check("mobile.landing_no_hscroll_after_img", mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+            mp.evaluate("window.scrollTo(0, 0)")
+            mp.wait_for_timeout(80)
             mp.screenshot(path=str(PREV / "landing_mobile.png"))
             mp.screenshot(path=str(PREV / "landing_mobile_full.png"), full_page=True)
             mp.click(".hero-cta-row [data-start-quiz]")
@@ -339,6 +395,11 @@ def main():
                   mp.evaluate("[document.documentElement.scrollWidth, innerWidth]"))
             check("mobile.guide_visible", mp.locator("#guide-card").is_visible())
             check("mobile.guide_cta_width", mp.evaluate("document.getElementById('guide-cta').getBoundingClientRect().width <= window.innerWidth"))
+            check("mobile.result_mood_loaded", wait_img_loaded(mp, ".result-mood img") and mp.locator(".result-mood img").evaluate("el => el.naturalWidth > 0"))
+            check("mobile.guide_media_loaded", wait_img_loaded(mp, "#guide-card .guide-media img") and mp.locator("#guide-card .guide-media img").evaluate("el => el.naturalWidth > 0"))
+            check("mobile.result_no_hscroll_after_img", mp.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+            mp.evaluate("window.scrollTo(0, 0)")
+            mp.wait_for_timeout(80)
             mp.screenshot(path=str(PREV / "result_mobile.png"))
             mp.screenshot(path=str(PREV / "result_mobile_full.png"), full_page=True)
             mctx.close()

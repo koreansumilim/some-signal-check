@@ -3,7 +3,7 @@
 썸 상대의 **호감도 점수(0~100%)**와 **어장 지수**, 4가지 유형을 10문항·약 1분 만에 진단해 주는 무료 정적 웹툴입니다.
 결과 화면에는 무료 행동 조언 3가지, 결과 공유, 그리고 **유료 PDF 가이드(5,900원, 크티 KJI 출판)** CTA 카드가 붙습니다.
 
-- 배포 예정 주소: `https://koreansumilim.github.io/some-signal-check/`
+- 배포 주소: `https://koreansumilim.github.io/some-signal-check/`
 - 유료 가이드: `https://ctee.kr/item/store/131759` (KJI 출판, 5,900원, A4 20쪽 PDF)
 - 100% 정적 HTML/CSS/JS — 외부 API·서버·회원가입·외부 폰트 호출 없음
 
@@ -12,12 +12,16 @@
 ```
 projects/some-signal-check/
 ├── index.html        랜딩 · 퀴즈 · 결과 · FAQ · JSON-LD(WebApplication/FAQPage) · OG 메타
-├── styles.css        warm cream + coral/peach 채팅 버블 UI (모바일 390 ~ 데스크톱 1280)
+├── styles.css        warm cream + coral/peach, 히어로 일러스트·채팅 버블 UI (모바일 390 ~ 데스크톱 1280)
 ├── app.js            10문항 · 점수 계산 · 4유형 · 공유/복원 · 가이드 CTA 렌더
 ├── config.js         ★ 사이트 설정 (siteUrl, 유료 가이드 URL·가격·유형별 CTA)
+├── assets/           설레는 감성 일러스트 3종 (WebP 우선 + PNG 폴백, 각 250KB 이하)
+│   ├── hero-flutter.(webp|png)    히어로 — 노을 옥상 커플 & 스마트폰 하트 알림
+│   ├── guide-preview.(webp|png)   유료 가이드 CTA — 카페 데이트 & 메시지 무드
+│   └── result-accent.(webp|png)   결과 헤더 무드 — 커피 두 잔과 하트 채팅 버블
 ├── robots.txt / sitemap.xml / .nojekyll
 ├── previews/         og.png · 스크린샷 (landing, quiz, result, mobile ...)
-├── tests/verify.py   Playwright 로컬 전수 검증 (100 checks) + report.json
+├── tests/verify.py   Playwright 로컬 전수 검증 (128 checks) + report.json
 └── guide/            ※ 판매용 PDF 빌드 자산 — 공개 저장소(GitHub Pages)에는 올리지 않음
     ├── some-signal-guide.pdf        ★ 유료 PDF 가이드 (A4 20쪽, 크티 131759 판매물)
     ├── build/make_guide.py, guide.css  PDF 빌드 (HTML → Chromium PDF → QA PNG)
@@ -73,9 +77,10 @@ projects/some-signal-check/
 ## 검증
 
 ```bash
-python3 tests/verify.py   # 로컬 100/100 통과, tests/report.json · previews/*.png 재생성
+python3 tests/verify.py   # 로컬 128/128 통과, tests/report.json · previews/*.png 재생성
 ```
 
 - 콘솔 에러 0 · 페이지 예외 0 · 실패 요청 0 · 외부 요청 0
 - 데스크톱 1280 / 모바일 390 가로 스크롤 0
 - 4유형 플로우, 점수 계산, 공유 링크 복원·위조 링크 무시, CTA URL·가격·라벨, FAQ(JSON-LD ↔ 화면 7문항) 일치 확인
+- 일러스트 자산 6개(WebP/PNG) 존재·250KB 이하 예산·naturalWidth > 0 로딩·WebP 우선 서빙 확인

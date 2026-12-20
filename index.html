@@ -102,10 +102,10 @@
     <div class="wrap">
       <div class="hero">
         <div class="hero-grid">
-          <div>
-            <span class="eyebrow">💬 무료 1분 진단 · 10문항</span>
+          <div class="hero-copy">
+            <span class="eyebrow">💌 무료 1분 진단 · 10문항</span>
             <h1>이 사람, <span class="em">진짜 관심</span>일까<br><span class="em">어장</span>일까?</h1>
-            <p class="sub">답장 속도, 주말 약속, 먼저 연락하는 비율… 10가지만 고르면 <b>호감도 점수</b>와 <b>어장 지수</b>를 계산해 드려요. 점수가 낮게 나와도 괜찮아요 — 지금 리듬만 바꾸면 <b>판을 뒤집을 여지</b>는 얼마든지 있어요.</p>
+            <p class="sub">답장 속도·주말 약속·선톡 비율… 10가지만 고르면 <b>호감도 점수</b>와 <b>어장 지수</b>가 1분 만에 나와요. 점수가 낮아도 괜찮아요 — <b>판을 뒤집을 여지</b>는 얼마든지 있으니까요.</p>
             <div class="hero-cta-row">
               <button class="btn btn-primary" type="button" data-start-quiz>1분 무료 진단 시작하기 →</button>
               <a class="btn btn-ghost" href="#types">4가지 결과 유형 보기</a>
@@ -117,18 +117,24 @@
               <span>100% 무료</span>
             </div>
           </div>
-          <div class="chat-card" aria-hidden="true">
-            <div class="chat-card-head">
-              <span class="chat-avatar">💬</span>
-              <div><b>썸 상대</b><span>오늘 오전 11:24</span></div>
-            </div>
-            <div class="chat-body">
+          <div class="hero-visual">
+            <figure class="hero-shot">
+              <picture>
+                <source srcset="assets/hero-flutter.webp" type="image/webp">
+                <img src="assets/hero-flutter.png" alt="노을 지는 옥상 벤치에 나란히 앉아 스마트폰 메시지를 확인하는 설레는 커플 일러스트" width="1080" height="608" fetchpriority="high">
+              </picture>
+              <span class="hero-heart" aria-hidden="true">💗</span>
+            </figure>
+            <div class="hero-chat" aria-hidden="true">
+              <div class="hero-chat-head">
+                <span class="chat-avatar">💬</span>
+                <div><b>썸 상대</b><span>오늘 오전 11:24</span></div>
+                <span class="hero-chat-status">새 메시지 2</span>
+              </div>
               <div class="bub them">주말에 시간 돼? <b>보고 싶다 ㅋㅋ</b></div>
-              <div class="bub me">토요일 저녁 어때? 내가 맛집 아는데 :)</div>
-              <div class="bub them">음… 그날은 좀 애매한데, <b>다음에 보자!</b></div>
               <div class="bub them">우리 그냥 좋은 사이로 지내는 게 좋지 않아? ㅎㅎ</div>
+              <div class="chat-typing"><span class="typing-dots"><i></i><i></i><i></i></span> 이 대화, 진짜 관심일까?</div>
             </div>
-            <div class="chat-typing"><span class="typing-dots"><i></i><i></i><i></i></span> 이 대화, 진짜 관심일까? 10문항으로 확인해 보세요</div>
           </div>
         </div>
       </div>
@@ -136,30 +142,30 @@
       <div class="section" id="types">
         <div class="section-kicker">RESULT TYPES</div>
         <h2>진단 결과는 4가지 유형</h2>
-        <p class="section-lead">호감도 점수(%)와 어장 지수 두 가지 축으로 지금의 관계 리듬을 진단해요. 어떤 유형이 나와도 <b>지금 바로 해볼 3가지 행동</b>과 <b>판을 뒤집는 방향</b>을 함께 알려 드립니다.</p>
+        <p class="section-lead">호감도 점수와 어장 지수, 두 축으로 지금의 리듬을 진단해요. 어떤 유형이 나와도 <b>지금 해볼 3가지</b>와 <b>판을 뒤집는 방향</b>을 함께 알려 드려요.</p>
         <div class="type-grid">
           <div class="type-card t-green">
             <div class="t-no">01</div>
             <h3>직진 청신호형</h3>
-            <p>답장·선톡·약속 제안이 고르게 좋아요. 확신을 주고 관계를 한 단계 진전시킬 때.</p>
+            <p>답장·선톡·약속 제안이 고르게 좋아요. 확신을 주고 한 단계 진전시킬 때.</p>
             <span class="t-tag">고백 타이밍</span>
           </div>
           <div class="type-card t-amber">
             <div class="t-no">02</div>
             <h3>간보기·여지형</h3>
-            <p>호감은 있는데 확신이 아직 없어요. 함께한 경험으로 호감의 근거를 쌓는 구간.</p>
+            <p>호감은 있는데 확신이 아직 없어요. 함께한 경험으로 호감을 쌓는 구간.</p>
             <span class="t-tag">썸 굳히기</span>
           </div>
           <div class="type-card t-coral">
             <div class="t-no">03</div>
             <h3>전형적 어장관리 경보</h3>
-            <p>책임의 순간에 흐려지는 시그널이 있어요. 하지만 연락 템포와 방식만 바꿔도 주도권을 뒤집을 여지가 남아 있어요.</p>
+            <p>책임의 순간에 흐려지는 시그널. 연락 템포만 바꿔도 주도권을 뒤집을 여지가 있어요.</p>
             <span class="t-tag">판 뒤집기</span>
           </div>
           <div class="type-card t-plum">
             <div class="t-no">04</div>
             <h3>친구선 고정형</h3>
-            <p>호감이 아예 없는 건 아닌데 설렘이 잘 안 느껴져요. 내 매력을 다시 보여 줄 시간.</p>
+            <p>호감이 없는 건 아닌데 설렘이 잘 안 느껴져요. 내 매력을 다시 보여 줄 시간.</p>
             <span class="t-tag">재점화</span>
           </div>
         </div>
@@ -172,17 +178,17 @@
           <div class="step">
             <div class="s-no">1</div>
             <h3>10문항 1분 선택</h3>
-            <p>답장 속도, 선톡 비율, 주말 약속, SNS 반응 등 평소 패턴을 고르세요. 정답은 없어요.</p>
+            <p>답장 속도·선톡 비율·주말 약속 등 평소 패턴을 골라요. 정답은 없어요.</p>
           </div>
           <div class="step">
             <div class="s-no">2</div>
             <h3>호감도·어장 지수 확인</h3>
-            <p>두 가지 점수와 4가지 유형 중 내 결과, 그리고 지금 바로 해볼 3가지 행동을 보여 드려요.</p>
+            <p>두 가지 점수와 내 유형, 지금 바로 해볼 3가지를 보여 드려요.</p>
           </div>
           <div class="step">
             <div class="s-no">3</div>
             <h3>공유하고 판 뒤집기</h3>
-            <p>결과를 친구에게 공유하고, 더 구체적인 카톡 멘트와 전환 전략은 PDF 가이드에서 확인하세요.</p>
+            <p>결과를 공유하고, 더 구체적인 카톡 멘트는 PDF 가이드에서 확인하세요.</p>
           </div>
         </div>
       </div>
@@ -253,10 +259,19 @@
   <section id="screen-result" class="screen" aria-label="진단 결과" aria-live="polite">
     <div class="result-wrap">
       <div class="result-hero" id="result-hero">
-        <span class="type-pill">💘 1분 진단 결과</span>
-        <h1 class="result-type" id="result-type">유형</h1>
-        <p class="result-tagline" id="result-tagline"></p>
-        <p class="result-tagline" id="result-summary" style="margin-top:8px;font-size:.94rem;color:var(--ink-2)"></p>
+        <div class="result-copy">
+          <span class="type-pill">💘 1분 진단 결과</span>
+          <h1 class="result-type" id="result-type">유형</h1>
+          <p class="result-tagline" id="result-tagline"></p>
+          <p class="result-summary" id="result-summary"></p>
+        </div>
+        <figure class="result-mood" aria-hidden="true">
+          <picture>
+            <source srcset="assets/result-accent.webp" type="image/webp">
+            <img src="assets/result-accent.png" alt="" width="760" height="1013" loading="lazy">
+          </picture>
+          <span class="result-mood-heart">💕</span>
+        </figure>
       </div>
 
       <div class="score-grid">
@@ -297,12 +312,22 @@
 
       <!-- Paid PDF guide CTA — 결과 바로 아래 -->
       <div class="guide-card" id="guide-card">
-        <div class="guide-top">
-          <span class="guide-badge" id="guide-badge">내 유형 맞춤 PDF 가이드 · A4 20쪽</span>
-          <span class="guide-price" id="guide-price">5,900원<small>PDF 즉시 다운로드</small></span>
+        <div class="guide-head">
+          <div class="guide-head-copy">
+            <div class="guide-top">
+              <span class="guide-badge" id="guide-badge">내 유형 맞춤 PDF 가이드 · A4 20쪽</span>
+              <span class="guide-price" id="guide-price">5,900원<small>PDF 즉시 다운로드</small></span>
+            </div>
+            <h3 id="guide-title">썸에서 연인으로: 어장관리 판별 &amp; 호감도 상승 카톡 실전 가이드</h3>
+            <p class="guide-desc" id="guide-desc">내 유형에 딱 맞는 상황별 카톡 30선 &amp; 애프터 공략집 바로 받기</p>
+          </div>
+          <figure class="guide-media">
+            <picture>
+              <source srcset="assets/guide-preview.webp" type="image/webp">
+              <img src="assets/guide-preview.png" alt="노을 지는 카페 창가에서 커피를 마시며 스마트폰 메시지 알림을 받는 커플 일러스트" width="1080" height="608" loading="lazy">
+            </picture>
+          </figure>
         </div>
-        <h3 id="guide-title">썸에서 연인으로: 어장관리 판별 &amp; 호감도 상승 카톡 실전 가이드</h3>
-        <p class="guide-desc" id="guide-desc">내 유형에 딱 맞는 상황별 카톡 30선 &amp; 애프터 공략집 바로 받기</p>
         <div class="guide-pertype" id="guide-pertype"></div>
         <ul class="guide-bullets" id="guide-bullets"></ul>
         <a class="guide-cta" id="guide-cta" href="#" target="_blank" rel="noopener">
