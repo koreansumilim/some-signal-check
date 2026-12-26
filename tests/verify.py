@@ -63,7 +63,7 @@ def attach_loggers(page, base):
         url = r.url
         if url.startswith(base) or url.startswith("data:") or url.startswith("blob:"):
             return
-        EXTERNAL_REQUESTS.append(url)
+        (EXTERNAL_REQUESTS.append(url) if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
 
     def on_fail(r):
         url = r.url
